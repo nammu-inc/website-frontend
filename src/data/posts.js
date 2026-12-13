@@ -1,3 +1,4 @@
+import bt8 from "../assets/posts/between-tides-8.jpg";
 import bt7 from "../assets/posts/between-tides-7.jpg";
 import bt6 from "../assets/posts/between-tides-6.jpg";
 import bt5 from "../assets/posts/between-tides-5.jpg";
@@ -22,6 +23,14 @@ import bt3 from "../assets/posts/between-tides-3.jpg";
 // imported above. Save a copy rather than linking LinkedIn's media URLs, which
 // are signed and can expire. Resize to ~800px wide JPEG; cards show it at 16:9.
 export const POSTS = [
+  {
+    date: "December 2, 2026",
+    title: "Between Tides #8: 146 pages of paperwork to ship fish?",
+    excerpt:
+      "How the EU's catch-certification rules turn one seafood export into a 146-page package, what happens to brands when AI agents pick the shrimp in your grocery cart, and what Claude's proof of the Riemann hypothesis means for learning to ask the right questions. Plus our direct order portal with Greenhead Lobster.",
+    url: "https://www.linkedin.com/pulse/between-tides-8-146-pages-paperwork-ship-fish-nammu-ai-gapje",
+    image: bt8,
+  },
   {
     date: "November 18, 2026",
     title: "Between Tides #7: Seafood without fish?",

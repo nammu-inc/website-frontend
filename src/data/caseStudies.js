@@ -1,3 +1,4 @@
+import crmBody from "./case-studies/a-look-inside-our-crm";
 import nemoBody from "./case-studies/a-look-inside-nemo";
 import portalBody from "./case-studies/inside-nammus-direct-order-portal";
 
@@ -8,6 +9,17 @@ import portalBody from "./case-studies/inside-nammus-direct-order-portal";
 // as the existing files) and its images in public/images/case-studies/<slug>/, with the
 // cover as 1.jpg. Resize images to ~1600px wide JPEG.
 export const CASE_STUDIES = [
+  {
+    slug: "a-look-inside-our-crm",
+    customer: "Crocker & Winsor Seafoods",
+    date: "December 11, 2026",
+    title: "A look inside our CRM",
+    subtitle: "With Rob Hallion from Crocker & Winsor Seafoods",
+    excerpt:
+      "How Crocker & Winsor's salespeople keep customer notes, prospects, and follow-ups in one place to decide who to call next and what to offer.",
+    cover: "/images/case-studies/a-look-inside-our-crm/1.jpg",
+    body: crmBody,
+  },
   {
     slug: "a-look-inside-nemo",
     customer: "Stavis Seafoods",
