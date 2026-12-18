@@ -2,16 +2,17 @@ import React, { useEffect, useRef, useState } from "react";
 import { sharedStyles } from "../../styles";
 import { useIsMobile, useMediaQuery } from "../../hooks";
 import { Section, Eyebrow } from "../../components/ui";
-import stavisLogo from "../../assets/Stavis.png";
-import nfiLogo from "../../assets/NFI Logo.jpg";
-import cwLogo from "../../assets/cw-logo.png";
-import greenheadLogo from "../../assets/greenhead-mark.png";
+import stavisLogo from "../../assets/logos/customers/stavis.png";
+import nfiLogo from "../../assets/logos/customers/nfi.jpg";
+import cwLogo from "../../assets/logos/customers/crocker-winsor.png";
+import greenheadLogo from "../../assets/logos/customers/greenhead.png";
+import australisLogo from "../../assets/logos/customers/australis.png";
 
 const C = sharedStyles.colors;
 
 // Social proof right under the hero. Short, punchy pulls (the full quotes were
 // too long for cards). A continuous, looping carousel driven by side arrows: the
-// quotes form a ring (Tiffany -> Todd -> Rob -> Dick -> Allison -> Tiffany ...),
+// quotes form a ring (Tiffany -> Todd -> Rob -> Dick -> Allison -> Jason -> Tiffany ...),
 // so every click advances exactly one card in the pressed direction with a
 // seamless wrap. It also advances on its own every AUTOPLAY_MS, pausing on mouse
 // hover or keyboard focus, and not at all for visitors who prefer reduced motion.
@@ -24,7 +25,7 @@ const TESTIMONIALS = [
     quote:
       "Nammu made our team more efficient and productive, with clear visibility into ordering patterns so our sales team can focus on selling. They get the fast-paced seafood business.",
     author: "Todd Rushing",
-    role: "VP Sales, Stavis Seafoods",
+    title: "VP Sales",
     logo: stavisLogo,
     company: "Stavis Seafoods",
   },
@@ -32,15 +33,15 @@ const TESTIMONIALS = [
     quote:
       "A clean, intuitive interface with easy customization, and a team that keeps innovating with updates and value adds. An excellent choice for sales teams seeking fast adoption.",
     author: "Rob Hallion",
-    role: "President, Crocker & Winsor",
+    title: "President",
     logo: cwLogo,
-    company: "Crocker & Winsor Seafoods",
+    company: "Crocker & Winsor",
   },
   {
     quote:
       "Nammu gives the NFI Sushi Council the infrastructure to organize and activate our membership, turning individual companies into a connected network with greater visibility and impact.",
     author: "Dick Jones",
-    role: "Executive Director, NFI Sushi Council",
+    title: "Executive Director",
     logo: nfiLogo,
     company: "NFI Sushi Council",
   },
@@ -48,15 +49,23 @@ const TESTIMONIALS = [
     quote:
       "Orders used to come by email and text in all sorts of formats. Now customers have a clean, easy way to order, and as soon as we confirm, it's in our shipping system with no manual entry.",
     author: "Allison Melvin",
-    role: "Marketing Director, Greenhead Lobster",
+    title: "Marketing Director",
     logo: greenheadLogo,
     company: "Greenhead Lobster",
   },
   {
     quote:
+      "Nammu delivered a custom platform in just six weeks, bringing demand planning, inventory, and sales planning into one place. We now have real-time visibility for faster decisions.",
+    author: "Jason Paine",
+    title: "President",
+    logo: australisLogo,
+    company: "Australis Aquaculture",
+  },
+  {
+    quote:
       "They took the time to understand our day-to-day sales needs and delivered a platform we use daily, with data that's easy to navigate and act on.",
     author: "Tiffany Walker",
-    role: "Sales Manager, Stavis Seafoods",
+    title: "Sales Manager",
     logo: stavisLogo,
     company: "Stavis Seafoods",
   },
@@ -64,10 +73,14 @@ const TESTIMONIALS = [
 
 const N = TESTIMONIALS.length;
 const LOOP = [...TESTIMONIALS, ...TESTIMONIALS, ...TESTIMONIALS];
-const AUTOPLAY_MS = 6000;
+const AUTOPLAY_MS = 5000;
 
 const Testimonials = () => {
   const isMobile = useIsMobile();
+  // Four cards across on a full-width desktop, three on narrower desktops where
+  // four would squeeze the quotes; mobile keeps a fixed card that peeks the next.
+  const wide = useMediaQuery("(min-width: 1200px)");
+  const perView = wide ? 4 : 3;
   const [index, setIndex] = useState(N); // start at the middle copy
   const [animate, setAnimate] = useState(true);
   const [hovered, setHovered] = useState(false);
@@ -120,8 +133,12 @@ const Testimonials = () => {
     return () => clearInterval(id);
   }, [autoplay, animate, index]);
 
-  const cardW = isMobile ? "min(82vw, 340px)" : "385px";
-  const gap = isMobile ? 16 : 22;
+  const gap = isMobile ? 16 : 20;
+  // On desktop the card width is a share of the track, which is as wide as the
+  // viewport, so % works for both the card width and the translateX below.
+  const cardW = isMobile
+    ? "min(82vw, 340px)"
+    : `((100% - ${(perView - 1) * gap}px) / ${perView})`;
 
   const styles = {
     heading: { textAlign: "center", maxWidth: "640px", margin: "0 auto" },
@@ -140,20 +157,24 @@ const Testimonials = () => {
     },
     card: {
       flex: "0 0 auto",
-      width: cardW,
+      width: `calc(${cardW})`,
       backgroundColor: C.white,
       border: `1px solid ${C.line}`,
       borderRadius: "18px",
-      padding: isMobile ? "24px" : "28px",
+      padding: isMobile ? "24px" : "24px 26px",
       boxShadow: "0 6px 22px rgba(9,20,47,0.06)",
       display: "flex",
       flexDirection: "column",
     },
     mark: { fontFamily: "Georgia, serif", fontSize: "44px", lineHeight: 0.6, color: C.accentSoft, userSelect: "none" },
-    quote: { fontSize: "1.02rem", lineHeight: 1.5, color: C.ink, fontWeight: 500, margin: "12px 0 0", flex: 1 },
-    author: { display: "flex", alignItems: "center", gap: "12px", marginTop: "22px" },
-    logo: { height: "32px", maxWidth: "120px", objectFit: "contain" },
+    quote: { fontSize: isMobile ? "1.02rem" : "0.96rem", lineHeight: 1.5, color: C.ink, fontWeight: 500, margin: "12px 0 0", flex: 1 },
+    author: { display: "flex", alignItems: "center", gap: "12px", marginTop: "20px" },
+    // Every logo gets the same slot, left-aligned, so names line up from card
+    // to card whatever the logo's shape (square marks, wide wordmarks).
+    logo: { width: "56px", height: "32px", objectFit: "contain", objectPosition: "left center", flexShrink: 0 },
     name: { fontWeight: 700, color: C.navy, fontSize: "0.95rem" },
+    // Name, title, company: one short line each, never wrapping.
+    line: { whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" },
     role: { color: C.slate, fontSize: "0.82rem", marginTop: "1px" },
     arrowBase: {
       position: "absolute",
@@ -204,9 +225,10 @@ const Testimonials = () => {
                 <p style={styles.quote}>{t.quote}</p>
                 <div style={styles.author}>
                   {t.logo && <img src={t.logo} alt={t.company} style={styles.logo} />}
-                  <div>
-                    <div style={styles.name}>{t.author}</div>
-                    <div style={styles.role}>{t.role}</div>
+                  <div style={{ minWidth: 0 }}>
+                    <div style={{ ...styles.name, ...styles.line }}>{t.author}</div>
+                    <div style={{ ...styles.role, ...styles.line }}>{t.title}</div>
+                    <div style={{ ...styles.role, ...styles.line }}>{t.company}</div>
                   </div>
                 </div>
               </div>

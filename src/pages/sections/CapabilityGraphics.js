@@ -1,7 +1,7 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { sharedStyles } from "../../styles";
-import lineageLogo from "../../assets/LineageLogo.webp";
-import businessCentralLogo from "../../assets/Business Central.png";
+import lineageLogo from "../../assets/logos/integrations/lineage.webp";
+import businessCentralLogo from "../../assets/logos/integrations/business-central.png";
 
 const C = sharedStyles.colors;
 

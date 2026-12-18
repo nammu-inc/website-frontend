@@ -2,13 +2,13 @@ import React, { useEffect, useState } from "react";
 import { sharedStyles } from "../../styles";
 import { useIsMobile } from "../../hooks";
 import { Section, SectionHeading, Reveal, Chevron } from "../../components/ui";
-import intrafishLogo from "../../assets/Intrafish Logo.png";
-import perishableLogo from "../../assets/Perishable News Logo.png";
-import expanaLogo from "../../assets/Expana Logo.png";
-import seafoodNewsLogo from "../../assets/Seafood News Logo.jpg";
-import seafoodSourceLogo from "../../assets/Seafood Source Logo.png";
-import yahooLogo from "../../assets/Yahoo Logo.png";
-import undercurrentLogo from "../../assets/Undercurrent Logo.jpg";
+import intrafishLogo from "../../assets/logos/press/intrafish.png";
+import perishableLogo from "../../assets/logos/press/perishable-news.png";
+import expanaLogo from "../../assets/logos/press/expana.png";
+import seafoodNewsLogo from "../../assets/logos/press/seafood-news.jpg";
+import seafoodSourceLogo from "../../assets/logos/press/seafood-source.png";
+import yahooLogo from "../../assets/logos/press/yahoo.png";
+import undercurrentLogo from "../../assets/logos/press/undercurrent.jpg";
 
 const C = sharedStyles.colors;
 

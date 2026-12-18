@@ -2,14 +2,14 @@ import React from "react";
 import { sharedStyles } from "../../styles";
 import { useIsMobile } from "../../hooks";
 import { Section, SectionHeading, Reveal } from "../../components/ui";
-import brownLogo from "../../assets/Brown Logo.jpg";
-import mitLogo from "../../assets/MIT Logo.jpg";
-import seattleFishLogo from "../../assets/Seattle Fish Logo.png";
-import nfiLogo from "../../assets/NFI Logo.jpg";
-import ethanPhoto from "../../assets/Ethan.jpg";
-import bertPhoto from "../../assets/Bert.jpg";
-import griffinPhoto from "../../assets/Griffin.jpg";
-import derekPhoto from "../../assets/Derek.jpeg";
+import brownLogo from "../../assets/logos/affiliations/brown.jpg";
+import mitLogo from "../../assets/logos/affiliations/mit.jpg";
+import seattleFishLogo from "../../assets/logos/affiliations/seattle-fish.png";
+import nfiLogo from "../../assets/logos/customers/nfi.jpg";
+import ethanPhoto from "../../assets/team/ethan.jpg";
+import bertPhoto from "../../assets/team/bert.jpg";
+import griffinPhoto from "../../assets/team/griffin.jpg";
+import derekPhoto from "../../assets/team/derek.jpg";
 
 const C = sharedStyles.colors;
 
