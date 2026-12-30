@@ -1,14 +1,12 @@
 import React, { useState } from "react";
 import { sharedStyles } from "../styles";
-import { useNavigate } from "react-router-dom";
 import { useIsMobile } from "../hooks";
-import { NEWSLETTER_NAME } from "../data/posts";
 
 const C = sharedStyles.colors;
 
 // Bumping the suffix re-shows the banner to everyone who dismissed the old one,
 // which is what we want if the message ever changes.
-const DISMISS_KEY = "nm-banner-between-tides-v1";
+const DISMISS_KEY = "nm-banner-gsmc-2027";
 
 // Storage throws outright in some privacy modes, so every access is guarded and
 // failure just means the banner shows again next visit. That's the safe default:
@@ -23,10 +21,9 @@ const readDismissed = () => {
 
 // Thin promo strip above the nav. Sits in normal flow rather than fixed, so it
 // scrolls away on the first swipe while the sticky header stays put: the
-// newsletter gets one impression without permanently costing viewport height.
-const NewsletterBanner = () => {
+// sweepstakes gets one impression without permanently costing viewport height.
+const SweepstakesBanner = () => {
   const isMobile = useIsMobile();
-  const navigate = useNavigate();
   const [dismissed, setDismissed] = useState(readDismissed);
 
   if (dismissed) return null;
@@ -40,22 +37,6 @@ const NewsletterBanner = () => {
     }
   };
 
-  const goToSignup = () => {
-    const el = document.getElementById("newsletter");
-    // Off home (e.g. on a case study) the signup isn't on the page: go to it.
-    if (!el) {
-      navigate("/#newsletter");
-      return;
-    }
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    // Center the form rather than the section's top: on home the signup sits
-    // below the post cards, so the top can leave it off-screen.
-    const form = el.querySelector("form") || el;
-    form.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
-    const input = el.querySelector("#newsletter-email");
-    if (input) window.setTimeout(() => input.focus({ preventScroll: true }), reduced ? 0 : 600);
-  };
-
   const styles = {
     bar: {
       position: "relative",
@@ -67,13 +48,9 @@ const NewsletterBanner = () => {
       lineHeight: 1.4,
     },
     cta: {
-      background: "none",
-      border: "none",
-      padding: 0,
-      font: "inherit",
       color: C.accentSoft,
       fontWeight: 600,
-      cursor: "pointer",
+      whiteSpace: "nowrap",
       textDecoration: "underline",
       textUnderlineOffset: "3px",
     },
@@ -106,20 +83,28 @@ const NewsletterBanner = () => {
           background-color: rgba(255,255,255,0.12) !important;
         }
       `}</style>
-      <strong style={{ fontWeight: 600 }}>{NEWSLETTER_NAME}</strong>
-      {isMobile ? ": " : ", our newsletter on seafood markets and technology. "}
-      <button type="button" style={styles.cta} onClick={goToSignup}>
-        Subscribe
+      {isMobile ? (
+        <strong style={{ fontWeight: 600 }}>Win an iPhone Duo at GSMC. </strong>
+      ) : (
+        <>
+          <strong style={{ fontWeight: 600 }}>Attending GSMC 2027?</strong>{" "}
+          Enter our sweepstakes to win an iPhone Duo.{" "}
+        </>
+      )}
+      {/* Plain link, not a router Link: the full page load keeps the sweepstakes
+          page's global Bootstrap CSS from leaking back into the site. */}
+      <a href="/gsmc" style={styles.cta}>
+        Enter now
         <span aria-hidden="true" style={{ marginLeft: "5px" }}>
           →
         </span>
-      </button>
+      </a>
       <button
         type="button"
         className="nm-banner-close"
         style={styles.close}
         onClick={dismiss}
-        aria-label="Dismiss newsletter banner"
+        aria-label="Dismiss sweepstakes banner"
       >
         ×
       </button>
@@ -127,4 +112,4 @@ const NewsletterBanner = () => {
   );
 };
 
-export default NewsletterBanner;
+export default SweepstakesBanner;
