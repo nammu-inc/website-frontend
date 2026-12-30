@@ -5,7 +5,7 @@ import { Section, SectionHeading, Reveal } from "../../components/ui";
 import brownLogo from "../../assets/logos/affiliations/brown.jpg";
 import mitLogo from "../../assets/logos/affiliations/mit.jpg";
 import seattleFishLogo from "../../assets/logos/affiliations/seattle-fish.png";
-import nfiLogo from "../../assets/logos/customers/nfi.jpg";
+import nsaLogo from "../../assets/logos/customers/nsa-mark.png";
 import ethanPhoto from "../../assets/team/ethan.jpg";
 import bertPhoto from "../../assets/team/bert.jpg";
 import griffinPhoto from "../../assets/team/griffin.jpg";
@@ -32,7 +32,7 @@ const FOUNDERS = [
     accolades: ["MIT PhD, NFI Future Leader '26"],
     logos: [
       { src: mitLogo, h: 38 },
-      { src: nfiLogo, h: 30 },
+      { src: nsaLogo, h: 36 },
     ],
     photo: bertPhoto,
     photoSize: "195%",
@@ -59,7 +59,7 @@ const ADVISORS = [
     ],
     logos: [
       { src: seattleFishLogo, h: 32 },
-      { src: nfiLogo, h: 30 },
+      { src: nsaLogo, h: 36 },
     ],
     photo: derekPhoto,
     photoSize: "115%",

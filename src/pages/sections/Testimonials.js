@@ -3,7 +3,7 @@ import { sharedStyles } from "../../styles";
 import { useIsMobile, useMediaQuery } from "../../hooks";
 import { Section, Eyebrow } from "../../components/ui";
 import stavisLogo from "../../assets/logos/customers/stavis.png";
-import nfiLogo from "../../assets/logos/customers/nfi.jpg";
+import nsaLogo from "../../assets/logos/customers/nsa-mark.png";
 import cwLogo from "../../assets/logos/customers/crocker-winsor.png";
 import greenheadLogo from "../../assets/logos/customers/greenhead.png";
 import australisLogo from "../../assets/logos/customers/australis.png";
@@ -42,7 +42,7 @@ const TESTIMONIALS = [
       "Nammu gives the NFI Sushi Council the infrastructure to organize and activate our membership, turning individual companies into a connected network with greater visibility and impact.",
     author: "Dick Jones",
     title: "Executive Director",
-    logo: nfiLogo,
+    logo: nsaLogo,
     company: "NFI Sushi Council",
   },
   {

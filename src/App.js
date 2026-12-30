@@ -11,6 +11,15 @@ import LinkedInBanner from "./pages/LinkedInBanner";
 import PrivacyPolicy from "./components/PrivacyPolicy";
 import TermsOfService from "./components/TermsOfService";
 
+// Lazy so Bootstrap and Firebase only load on the sweepstakes page.
+const GSMCSweepstakes = React.lazy(() => import("./pages/GSMCSweepstakes"));
+
+const gsmcPage = (
+  <React.Suspense fallback={null}>
+    <GSMCSweepstakes />
+  </React.Suspense>
+);
+
 const App = () => (
   <DemoProvider>
     <ScrollToTop />
@@ -33,6 +42,8 @@ const App = () => (
           </Layout>
         }
       />
+      <Route path="/gsmc" element={gsmcPage} />
+      <Route path="/gsmc2027" element={gsmcPage} />
       <Route path="/hero" element={<LinkedInBanner />} />
       <Route path="/privacy" element={<PrivacyPolicy />} />
       <Route path="/terms" element={<TermsOfService />} />
